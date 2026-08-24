@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Thesis Research Notebook</title>
+  <meta name="description" content="Research progress notebook for MS thesis work on smart building data integration, ontologies, knowledge graphs, and GraphRAG." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
+  </script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">MS THESIS RESEARCH NOTEBOOK</p>
+      <h1>Smart Building Knowledge Integration</h1>
+      <p class="lead">Exploring ontology integration, knowledge graphs, and GraphRAG for heterogeneous smart-building data.</p>
+      <div class="status-row">
+        <span class="badge">Current stage: Literature survey</span>
+        <span class="badge">Focus: Ontology unification</span>
+        <span class="badge">Domain: Smart buildings</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="section-heading">
+        <h2>Current Research Direction</h2>
+        <span>Last updated: Aug 24, 2026</span>
+      </div>
+      <div class="card">
+        <p>Smart-building systems generate data in many formats and often rely on different ontologies. The current research direction is to study how these heterogeneous representations can be integrated and how a unified or aligned knowledge representation can support LLM / GraphRAG-based reasoning.</p>
+        <div class="grid two">
+          <div>
+            <h3>Core questions</h3>
+            <ul>
+              <li>How should heterogeneous smart-building ontologies be aligned or unified?</li>
+              <li>Can GraphRAG improve retrieval and reasoning across multiple ontologies?</li>
+              <li>What are the recurring limitations of current ontology-integration approaches?</li>
+              <li>Which integration strategy performs best under different data and ontology conditions?</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Keywords</h3>
+            <div class="tags">
+              <span>Smart Building</span><span>Ontology</span><span>Knowledge Graph</span><span>GraphRAG</span><span>Data Integration</span><span>Ontology Alignment</span><span>LLM Agents</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>System Architecture — Working Draft</h2>
+        <span>v0.1</span>
+      </div>
+      <div class="card diagram-card">
+        <pre class="mermaid">
+flowchart LR
+  A[Smart Building Sources] --> B[Data Normalization]
+  A --> C[Existing Ontologies]
+  C --> D[Ontology Alignment / Mapping]
+  B --> E[Unified Knowledge Layer]
+  D --> E
+  E --> F[Knowledge Graph]
+  F --> G[Graph Retrieval]
+  G --> H[GraphRAG / LLM Agent]
+  H --> I[QA / Reasoning / Integration Tasks]
+  I --> J[Evaluation]
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Research Mind Map</h2>
+        <span>Living document</span>
+      </div>
+      <div class="card diagram-card">
+        <pre class="mermaid">
+mindmap
+  root((MS Thesis))
+    Smart Building Data
+      Heterogeneous formats
+      Multiple systems
+      Semantic inconsistency
+    Ontologies
+      Alignment
+      Mapping
+      Unification
+      Conflict resolution
+    Knowledge Graph
+      Entity linking
+      Schema integration
+      Provenance
+    GraphRAG
+      Graph retrieval
+      Context construction
+      LLM reasoning
+    Evaluation
+      Alignment quality
+      Retrieval accuracy
+      QA performance
+      Latency / cost
+      Robustness
+        </pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Literature Reading</h2>
+        <span>In progress</span>
+      </div>
+      <div class="grid three">
+        <article class="card mini-card">
+          <p class="label">FOUNDATION</p>
+          <h3>RAG</h3>
+          <p>Understanding how retrieval augments an LLM with external knowledge without retraining the whole model.</p>
+          <span class="progress">Learning</span>
+        </article>
+        <article class="card mini-card">
+          <p class="label">CURRENT</p>
+          <h3>GraphRAG / KG + RAG</h3>
+          <p>Surveying how graph structure can improve context retrieval, multi-hop reasoning, and domain knowledge integration.</p>
+          <span class="progress">Reading</span>
+        </article>
+        <article class="card mini-card">
+          <p class="label">NEXT</p>
+          <h3>Ontology Integration</h3>
+          <p>Compare ontology alignment, schema matching, ontology merging, and LLM-assisted approaches in smart-building settings.</p>
+          <span class="progress">Next</span>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Progress Log</h2>
+        <span>Research diary</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <time>Aug 24, 2026</time>
+          <div class="card">
+            <h3>Research notebook initialized</h3>
+            <p>Created a GitHub-based research dashboard to track literature, research questions, architecture, ideas, and thesis progress.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <time>Current</time>
+          <div class="card">
+            <h3>Clarifying the research problem</h3>
+            <p>Focus shifted toward heterogeneous smart-building data and multiple ontologies, with ontology integration and GraphRAG as candidate technical directions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Next Steps</h2>
+        <span>Short-term</span>
+      </div>
+      <div class="card">
+        <ol class="next-steps">
+          <li>Finish one GraphRAG / Knowledge Graph + RAG overview paper.</li>
+          <li>Survey recent smart-building ontology integration work.</li>
+          <li>Identify existing datasets and ontologies used in smart buildings.</li>
+          <li>Compare ontology alignment / merging strategies and their limitations.</li>
+          <li>Narrow the direction into one testable research question.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Research notebook · Updated as the thesis evolves</div>
+  </footer>
+</body>
+</html>
