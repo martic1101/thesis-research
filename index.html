@@ -6,86 +6,269 @@
   <title>MS Thesis Research Notebook</title>
   <meta name="description" content="Research progress notebook for MS thesis work on smart building data integration, ontologies, knowledge graphs, and GraphRAG." />
   <link rel="stylesheet" href="styles.css" />
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'loose' });
-  </script>
 </head>
 <body>
   <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">中文</button>
 
-  <div class="lang-content" data-lang="en">
-    <header class="hero">
-      <div class="container">
-        <p class="eyebrow">MS THESIS RESEARCH NOTEBOOK</p>
-        <h1>Smart Building Knowledge Integration</h1>
-        <p class="lead">Exploring ontology integration, knowledge graphs, and GraphRAG for heterogeneous smart-building data.</p>
-        <div class="status-row">
-          <span class="badge">Current stage: Literature survey</span>
-          <span class="badge">Focus: Ontology unification</span>
-          <span class="badge">Domain: Smart buildings</span>
-        </div>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow" data-i18n="eyebrow">MS THESIS RESEARCH NOTEBOOK</p>
+      <h1 data-i18n="title">Smart Building Knowledge Integration</h1>
+      <p class="lead" data-i18n="lead">Exploring ontology integration, knowledge graphs, and GraphRAG for heterogeneous smart-building data.</p>
+      <div class="status-row">
+        <span class="badge" data-i18n="statusStage">Current stage: Literature survey</span>
+        <span class="badge" data-i18n="statusFocus">Focus: Ontology unification</span>
+        <span class="badge" data-i18n="statusDomain">Domain: Smart buildings</span>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main class="container">
-      <section>
-        <div class="section-heading">
-          <h2>Current Research Direction</h2>
-          <span>Last updated: Aug 24, 2026</span>
-        </div>
-        <div class="card">
-          <p>Smart-building systems generate data in many formats and often rely on different ontologies. The current research direction is to study how these heterogeneous representations can be integrated and how a unified or aligned knowledge representation can support LLM / GraphRAG-based reasoning.</p>
-          <div class="grid two">
-            <div>
-              <h3>Core questions</h3>
-              <ul>
-                <li>How should heterogeneous smart-building ontologies be aligned or unified?</li>
-                <li>Can GraphRAG improve retrieval and reasoning across multiple ontologies?</li>
-                <li>What are the recurring limitations of current ontology-integration approaches?</li>
-                <li>Which integration strategy performs best under different data and ontology conditions?</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Keywords</h3>
-              <div class="tags">
-                <span>Smart Building</span><span>Ontology</span><span>Knowledge Graph</span><span>GraphRAG</span><span>Data Integration</span><span>Ontology Alignment</span><span>LLM Agents</span>
-              </div>
+  <main class="container">
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="directionHeading">Current Research Direction</h2>
+        <span data-i18n="lastUpdated">Last updated: Aug 24, 2026</span>
+      </div>
+      <div class="card">
+        <p data-i18n="directionBody">Smart-building systems generate data in many formats and often rely on different ontologies. The current research direction is to study how these heterogeneous representations can be integrated and how a unified or aligned knowledge representation can support LLM / GraphRAG-based reasoning.</p>
+        <div class="grid two">
+          <div>
+            <h3 data-i18n="coreQuestions">Core questions</h3>
+            <ul>
+              <li data-i18n="q1">How should heterogeneous smart-building ontologies be aligned or unified?</li>
+              <li data-i18n="q2">Can GraphRAG improve retrieval and reasoning across multiple ontologies?</li>
+              <li data-i18n="q3">What are the recurring limitations of current ontology-integration approaches?</li>
+              <li data-i18n="q4">Which integration strategy performs best under different data and ontology conditions?</li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-i18n="keywords">Keywords</h3>
+            <div class="tags">
+              <span data-i18n="tagSmartBuilding">Smart Building</span>
+              <span>Ontology</span><span>Knowledge Graph</span><span>GraphRAG</span>
+              <span data-i18n="tagDataIntegration">Data Integration</span>
+              <span>Ontology Alignment</span><span>LLM Agents</span>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section>
-        <div class="section-heading">
-          <h2>System Architecture — Working Draft</h2>
-          <span>v0.1</span>
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="architectureHeading">System Architecture — Working Draft</h2>
+        <span>v0.1</span>
+      </div>
+      <div class="card diagram-card">
+        <div id="architecture-diagram" class="mermaid-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="mindmapHeading">Research Mind Map</h2>
+        <span data-i18n="livingDocument">Living document</span>
+      </div>
+      <div class="card diagram-card">
+        <div id="mindmap-diagram" class="mermaid-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="literatureHeading">Literature Reading</h2>
+        <span data-i18n="inProgress">In progress</span>
+      </div>
+      <div class="grid three">
+        <article class="card mini-card">
+          <p class="label" data-i18n="foundation">FOUNDATION</p>
+          <h3>RAG</h3>
+          <p data-i18n="ragBody">Understanding how retrieval augments an LLM with external knowledge without retraining the whole model.</p>
+          <span class="progress" data-i18n="learning">Learning</span>
+        </article>
+        <article class="card mini-card">
+          <p class="label" data-i18n="current">CURRENT</p>
+          <h3>GraphRAG / KG + RAG</h3>
+          <p data-i18n="graphRagBody">Surveying how graph structure can improve context retrieval, multi-hop reasoning, and domain knowledge integration.</p>
+          <span class="progress" data-i18n="reading">Reading</span>
+        </article>
+        <article class="card mini-card">
+          <p class="label" data-i18n="next">NEXT</p>
+          <h3>Ontology Integration</h3>
+          <p data-i18n="ontologyBody">Compare ontology alignment, schema matching, ontology merging, and LLM-assisted approaches in smart-building settings.</p>
+          <span class="progress" data-i18n="nextProgress">Next</span>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="progressHeading">Progress Log</h2>
+        <span data-i18n="researchDiary">Research diary</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <time data-i18n="dateAug24">Aug 24, 2026</time>
+          <div class="card">
+            <h3 data-i18n="logInitTitle">Research notebook initialized</h3>
+            <p data-i18n="logInitBody">Created a GitHub-based research dashboard to track literature, research questions, architecture, ideas, and thesis progress.</p>
+          </div>
         </div>
-        <div class="card diagram-card">
-          <pre class="mermaid">
-flowchart LR
-  A[Smart Building Sources] --> B[Data Normalization]
-  A --> C[Existing Ontologies]
-  C --> D[Ontology Alignment / Mapping]
-  B --> E[Unified Knowledge Layer]
+        <div class="timeline-item">
+          <time data-i18n="currentTime">Current</time>
+          <div class="card">
+            <h3 data-i18n="logProblemTitle">Clarifying the research problem</h3>
+            <p data-i18n="logProblemBody">Focus shifted toward heterogeneous smart-building data and multiple ontologies, with ontology integration and GraphRAG as candidate technical directions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 data-i18n="nextStepsHeading">Next Steps</h2>
+        <span data-i18n="shortTerm">Short-term</span>
+      </div>
+      <div class="card">
+        <ol class="next-steps">
+          <li data-i18n="step1">Finish one GraphRAG / Knowledge Graph + RAG overview paper.</li>
+          <li data-i18n="step2">Survey recent smart-building ontology integration work.</li>
+          <li data-i18n="step3">Identify existing datasets and ontologies used in smart buildings.</li>
+          <li data-i18n="step4">Compare ontology alignment / merging strategies and their limitations.</li>
+          <li data-i18n="step5">Narrow the direction into one testable research question.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" data-i18n="footer">Research notebook · Updated as the thesis evolves</div>
+  </footer>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'neutral',
+      securityLevel: 'loose'
+    });
+
+    const translations = {
+      en: {
+        eyebrow: 'MS THESIS RESEARCH NOTEBOOK',
+        title: 'Smart Building Knowledge Integration',
+        lead: 'Exploring ontology integration, knowledge graphs, and GraphRAG for heterogeneous smart-building data.',
+        statusStage: 'Current stage: Literature survey',
+        statusFocus: 'Focus: Ontology unification',
+        statusDomain: 'Domain: Smart buildings',
+        directionHeading: 'Current Research Direction',
+        lastUpdated: 'Last updated: Aug 24, 2026',
+        directionBody: 'Smart-building systems generate data in many formats and often rely on different ontologies. The current research direction is to study how these heterogeneous representations can be integrated and how a unified or aligned knowledge representation can support LLM / GraphRAG-based reasoning.',
+        coreQuestions: 'Core questions',
+        q1: 'How should heterogeneous smart-building ontologies be aligned or unified?',
+        q2: 'Can GraphRAG improve retrieval and reasoning across multiple ontologies?',
+        q3: 'What are the recurring limitations of current ontology-integration approaches?',
+        q4: 'Which integration strategy performs best under different data and ontology conditions?',
+        keywords: 'Keywords',
+        tagSmartBuilding: 'Smart Building',
+        tagDataIntegration: 'Data Integration',
+        architectureHeading: 'System Architecture — Working Draft',
+        mindmapHeading: 'Research Mind Map',
+        livingDocument: 'Living document',
+        literatureHeading: 'Literature Reading',
+        inProgress: 'In progress',
+        foundation: 'FOUNDATION',
+        ragBody: 'Understanding how retrieval augments an LLM with external knowledge without retraining the whole model.',
+        learning: 'Learning',
+        current: 'CURRENT',
+        graphRagBody: 'Surveying how graph structure can improve context retrieval, multi-hop reasoning, and domain knowledge integration.',
+        reading: 'Reading',
+        next: 'NEXT',
+        ontologyBody: 'Compare ontology alignment, schema matching, ontology merging, and LLM-assisted approaches in smart-building settings.',
+        nextProgress: 'Next',
+        progressHeading: 'Progress Log',
+        researchDiary: 'Research diary',
+        dateAug24: 'Aug 24, 2026',
+        logInitTitle: 'Research notebook initialized',
+        logInitBody: 'Created a GitHub-based research dashboard to track literature, research questions, architecture, ideas, and thesis progress.',
+        currentTime: 'Current',
+        logProblemTitle: 'Clarifying the research problem',
+        logProblemBody: 'Focus shifted toward heterogeneous smart-building data and multiple ontologies, with ontology integration and GraphRAG as candidate technical directions.',
+        nextStepsHeading: 'Next Steps',
+        shortTerm: 'Short-term',
+        step1: 'Finish one GraphRAG / Knowledge Graph + RAG overview paper.',
+        step2: 'Survey recent smart-building ontology integration work.',
+        step3: 'Identify existing datasets and ontologies used in smart buildings.',
+        step4: 'Compare ontology alignment / merging strategies and their limitations.',
+        step5: 'Narrow the direction into one testable research question.',
+        footer: 'Research notebook · Updated as the thesis evolves'
+      },
+      zh: {
+        eyebrow: '碩士論文研究筆記',
+        title: '智慧建築知識整合',
+        lead: '研究如何針對異質智慧建築資料，整合 Ontology、Knowledge Graph 與 GraphRAG。',
+        statusStage: '目前階段：文獻調查',
+        statusFocus: '研究重點：Ontology 統整',
+        statusDomain: '應用領域：智慧建築',
+        directionHeading: '目前研究方向',
+        lastUpdated: '最後更新：2026 年 8 月 24 日',
+        directionBody: '智慧建築系統會產生多種格式的資料，而且不同系統往往採用不同的 Ontology。目前的研究方向，是探討如何整合這些異質表示方式，以及統一或對齊後的知識表示能否支援 LLM / GraphRAG 的檢索與推理。',
+        coreQuestions: '核心研究問題',
+        q1: '不同智慧建築 Ontology 應該如何對齊或統一？',
+        q2: 'GraphRAG 能否改善跨多個 Ontology 的檢索與推理？',
+        q3: '現有 Ontology integration 方法有哪些普遍且重複出現的限制？',
+        q4: '不同資料與 Ontology 條件下，哪一種整合策略表現最好？',
+        keywords: '關鍵字',
+        tagSmartBuilding: '智慧建築',
+        tagDataIntegration: '資料整合',
+        architectureHeading: '系統架構 — 初步草稿',
+        mindmapHeading: '研究心智圖',
+        livingDocument: '持續更新',
+        literatureHeading: '文獻閱讀',
+        inProgress: '進行中',
+        foundation: '基礎',
+        ragBody: '理解 Retrieval 如何在不重新訓練整個 LLM 的情況下，將外部知識提供給模型。',
+        learning: '學習中',
+        current: '目前',
+        graphRagBody: '調查 Graph structure 如何改善 context retrieval、multi-hop reasoning 與 domain knowledge integration。',
+        reading: '閱讀中',
+        next: '下一步',
+        ontologyBody: '比較智慧建築情境中的 ontology alignment、schema matching、ontology merging 與 LLM-assisted approaches。',
+        nextProgress: '下一步',
+        progressHeading: '研究進度',
+        researchDiary: '研究日誌',
+        dateAug24: '2026 年 8 月 24 日',
+        logInitTitle: '建立研究網站',
+        logInitBody: '建立 GitHub-based research dashboard，用來持續追蹤文獻、研究問題、系統架構、想法與 thesis progress。',
+        currentTime: '目前',
+        logProblemTitle: '釐清研究問題',
+        logProblemBody: '目前聚焦於異質智慧建築資料與多種 Ontology，並將 Ontology integration 與 GraphRAG 視為候選技術方向。',
+        nextStepsHeading: '下一步',
+        shortTerm: '短期目標',
+        step1: '完成一篇 GraphRAG / Knowledge Graph + RAG overview paper。',
+        step2: '調查近年的智慧建築 Ontology integration 研究。',
+        step3: '找出智慧建築領域現有的 datasets 與 ontologies。',
+        step4: '比較 ontology alignment / merging 方法及其限制。',
+        step5: '把研究方向縮小成一個可以實驗驗證的 Research Question。',
+        footer: '研究筆記 · 隨論文研究進度持續更新'
+      }
+    };
+
+    const diagrams = {
+      en: {
+        architecture: `flowchart LR
+  A["Smart Building Sources"] --> B["Data Normalization"]
+  A --> C["Existing Ontologies"]
+  C --> D["Ontology Alignment / Mapping"]
+  B --> E["Unified Knowledge Layer"]
   D --> E
-  E --> F[Knowledge Graph]
-  F --> G[Graph Retrieval]
-  G --> H[GraphRAG / LLM Agent]
-  H --> I[QA / Reasoning / Integration Tasks]
-  I --> J[Evaluation]
-          </pre>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>Research Mind Map</h2>
-          <span>Living document</span>
-        </div>
-        <div class="card diagram-card">
-          <pre class="mermaid">
-mindmap
+  E --> F["Knowledge Graph"]
+  F --> G["Graph Retrieval"]
+  G --> H["GraphRAG / LLM Agent"]
+  H --> I["QA / Reasoning / Integration Tasks"]
+  I --> J["Evaluation"]`,
+        mindmap: `mindmap
   root((MS Thesis))
     Smart Building Data
       Heterogeneous formats
@@ -108,163 +291,29 @@ mindmap
       Alignment quality
       Retrieval accuracy
       QA performance
-      Latency / cost
-      Robustness
-          </pre>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>Literature Reading</h2>
-          <span>In progress</span>
-        </div>
-        <div class="grid three">
-          <article class="card mini-card">
-            <p class="label">FOUNDATION</p>
-            <h3>RAG</h3>
-            <p>Understanding how retrieval augments an LLM with external knowledge without retraining the whole model.</p>
-            <span class="progress">Learning</span>
-          </article>
-          <article class="card mini-card">
-            <p class="label">CURRENT</p>
-            <h3>GraphRAG / KG + RAG</h3>
-            <p>Surveying how graph structure can improve context retrieval, multi-hop reasoning, and domain knowledge integration.</p>
-            <span class="progress">Reading</span>
-          </article>
-          <article class="card mini-card">
-            <p class="label">NEXT</p>
-            <h3>Ontology Integration</h3>
-            <p>Compare ontology alignment, schema matching, ontology merging, and LLM-assisted approaches in smart-building settings.</p>
-            <span class="progress">Next</span>
-          </article>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>Progress Log</h2>
-          <span>Research diary</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <time>Aug 24, 2026</time>
-            <div class="card">
-              <h3>Research notebook initialized</h3>
-              <p>Created a GitHub-based research dashboard to track literature, research questions, architecture, ideas, and thesis progress.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <time>Current</time>
-            <div class="card">
-              <h3>Clarifying the research problem</h3>
-              <p>Focus shifted toward heterogeneous smart-building data and multiple ontologies, with ontology integration and GraphRAG as candidate technical directions.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>Next Steps</h2>
-          <span>Short-term</span>
-        </div>
-        <div class="card">
-          <ol class="next-steps">
-            <li>Finish one GraphRAG / Knowledge Graph + RAG overview paper.</li>
-            <li>Survey recent smart-building ontology integration work.</li>
-            <li>Identify existing datasets and ontologies used in smart buildings.</li>
-            <li>Compare ontology alignment / merging strategies and their limitations.</li>
-            <li>Narrow the direction into one testable research question.</li>
-          </ol>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">Research notebook · Updated as the thesis evolves</div>
-    </footer>
-  </div>
-
-  <div class="lang-content" data-lang="zh" hidden>
-    <header class="hero">
-      <div class="container">
-        <p class="eyebrow">碩士論文研究筆記</p>
-        <h1>智慧建築知識整合</h1>
-        <p class="lead">研究如何針對異質智慧建築資料，整合 Ontology、Knowledge Graph 與 GraphRAG。</p>
-        <div class="status-row">
-          <span class="badge">目前階段：文獻調查</span>
-          <span class="badge">研究重點：Ontology 統整</span>
-          <span class="badge">應用領域：智慧建築</span>
-        </div>
-      </div>
-    </header>
-
-    <main class="container">
-      <section>
-        <div class="section-heading">
-          <h2>目前研究方向</h2>
-          <span>最後更新：2026 年 8 月 24 日</span>
-        </div>
-        <div class="card">
-          <p>智慧建築系統會產生多種格式的資料，而且不同系統往往採用不同的 Ontology。目前的研究方向，是探討如何整合這些異質表示方式，以及統一或對齊後的知識表示能否支援 LLM / GraphRAG 的檢索與推理。</p>
-          <div class="grid two">
-            <div>
-              <h3>核心研究問題</h3>
-              <ul>
-                <li>不同智慧建築 Ontology 應該如何對齊或統一？</li>
-                <li>GraphRAG 能否改善跨多個 Ontology 的檢索與推理？</li>
-                <li>現有 Ontology integration 方法有哪些普遍且重複出現的限制？</li>
-                <li>不同資料與 Ontology 條件下，哪一種整合策略表現最好？</li>
-              </ul>
-            </div>
-            <div>
-              <h3>關鍵字</h3>
-              <div class="tags">
-                <span>智慧建築</span><span>Ontology</span><span>Knowledge Graph</span><span>GraphRAG</span><span>資料整合</span><span>Ontology Alignment</span><span>LLM Agents</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>系統架構 — 初步草稿</h2>
-          <span>v0.1</span>
-        </div>
-        <div class="card diagram-card">
-          <pre class="mermaid">
-flowchart LR
-  A[智慧建築資料來源] --> B[資料標準化]
-  A --> C[既有 Ontologies]
-  C --> D[Ontology 對齊 / Mapping]
-  B --> E[統一知識層]
+      Latency and cost
+      Robustness`
+      },
+      zh: {
+        architecture: `flowchart LR
+  A["智慧建築資料來源"] --> B["資料標準化"]
+  A --> C["既有 Ontologies"]
+  C --> D["Ontology 對齊 / Mapping"]
+  B --> E["統一知識層"]
   D --> E
-  E --> F[Knowledge Graph]
-  F --> G[Graph Retrieval]
-  G --> H[GraphRAG / LLM Agent]
-  H --> I[問答 / 推理 / 整合任務]
-  I --> J[評估]
-          </pre>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>研究心智圖</h2>
-          <span>持續更新</span>
-        </div>
-        <div class="card diagram-card">
-          <pre class="mermaid">
-mindmap
-  root((MS Thesis))
+  E --> F["Knowledge Graph"]
+  F --> G["Graph Retrieval"]
+  G --> H["GraphRAG / LLM Agent"]
+  H --> I["問答 / 推理 / 整合任務"]
+  I --> J["評估"]`,
+        mindmap: `mindmap
+  root((碩士論文))
     智慧建築資料
       異質資料格式
       多個系統
       語意不一致
     Ontologies
-      Alignment
+      對齊 Alignment
       Mapping
       統一
       衝突處理
@@ -280,109 +329,61 @@ mindmap
       Alignment quality
       Retrieval accuracy
       QA performance
-      Latency / cost
-      Robustness
-          </pre>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>文獻閱讀</h2>
-          <span>進行中</span>
-        </div>
-        <div class="grid three">
-          <article class="card mini-card">
-            <p class="label">基礎</p>
-            <h3>RAG</h3>
-            <p>理解 Retrieval 如何在不重新訓練整個 LLM 的情況下，將外部知識提供給模型。</p>
-            <span class="progress">學習中</span>
-          </article>
-          <article class="card mini-card">
-            <p class="label">目前</p>
-            <h3>GraphRAG / KG + RAG</h3>
-            <p>調查 Graph structure 如何改善 context retrieval、multi-hop reasoning 與 domain knowledge integration。</p>
-            <span class="progress">閱讀中</span>
-          </article>
-          <article class="card mini-card">
-            <p class="label">下一步</p>
-            <h3>Ontology Integration</h3>
-            <p>比較智慧建築情境中的 ontology alignment、schema matching、ontology merging 與 LLM-assisted approaches。</p>
-            <span class="progress">下一步</span>
-          </article>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>研究進度</h2>
-          <span>研究日誌</span>
-        </div>
-        <div class="timeline">
-          <div class="timeline-item">
-            <time>2026 年 8 月 24 日</time>
-            <div class="card">
-              <h3>建立研究網站</h3>
-              <p>建立 GitHub-based research dashboard，用來持續追蹤文獻、研究問題、系統架構、想法與 thesis progress。</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <time>目前</time>
-            <div class="card">
-              <h3>釐清研究問題</h3>
-              <p>目前聚焦於異質智慧建築資料與多種 Ontology，並將 Ontology integration 與 GraphRAG 視為候選技術方向。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>下一步</h2>
-          <span>短期目標</span>
-        </div>
-        <div class="card">
-          <ol class="next-steps">
-            <li>完成一篇 GraphRAG / Knowledge Graph + RAG overview paper。</li>
-            <li>調查近年的智慧建築 Ontology integration 研究。</li>
-            <li>找出智慧建築領域現有的 datasets 與 ontologies。</li>
-            <li>比較 ontology alignment / merging 方法及其限制。</li>
-            <li>把研究方向縮小成一個可以實驗驗證的 Research Question。</li>
-          </ol>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="container">研究筆記 · 隨論文研究進度持續更新</div>
-    </footer>
-  </div>
-
-  <script>
-    (() => {
-      const button = document.getElementById('language-toggle');
-      const sections = [...document.querySelectorAll('.lang-content')];
-      const saved = localStorage.getItem('thesis-language');
-      let current = saved === 'zh' ? 'zh' : 'en';
-
-      function applyLanguage(language) {
-        current = language;
-        document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
-        document.title = language === 'zh' ? '碩士論文研究筆記' : 'MS Thesis Research Notebook';
-        sections.forEach(section => {
-          section.hidden = section.dataset.lang !== language;
-        });
-        button.textContent = language === 'en' ? '中文' : 'English';
-        button.setAttribute('aria-label', language === 'en' ? '切換成中文' : 'Switch to English');
-        localStorage.setItem('thesis-language', language);
+      Latency and cost
+      Robustness`
       }
+    };
 
-      button.addEventListener('click', () => {
-        applyLanguage(current === 'en' ? 'zh' : 'en');
+    const button = document.getElementById('language-toggle');
+    const architectureContainer = document.getElementById('architecture-diagram');
+    const mindmapContainer = document.getElementById('mindmap-diagram');
+    let current = localStorage.getItem('thesis-language') === 'zh' ? 'zh' : 'en';
+    let renderVersion = 0;
+
+    async function renderDiagram(container, source, id) {
+      try {
+        const { svg } = await mermaid.render(id, source);
+        container.innerHTML = svg;
+      } catch (error) {
+        console.error('Mermaid render error:', error);
+        container.textContent = current === 'zh' ? '圖表載入失敗，請重新整理頁面。' : 'Diagram failed to load. Please refresh the page.';
+      }
+    }
+
+    async function renderDiagrams(language) {
+      const version = ++renderVersion;
+      architectureContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
+      mindmapContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
+
+      const stamp = `${Date.now()}-${version}`;
+      await Promise.all([
+        renderDiagram(architectureContainer, diagrams[language].architecture, `architecture-${language}-${stamp}`),
+        renderDiagram(mindmapContainer, diagrams[language].mindmap, `mindmap-${language}-${stamp}`)
+      ]);
+    }
+
+    async function applyLanguage(language) {
+      current = language;
+      document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
+      document.title = language === 'zh' ? '碩士論文研究筆記' : 'MS Thesis Research Notebook';
+
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) element.textContent = translations[language][key];
       });
 
-      applyLanguage(current);
-    })();
+      button.textContent = language === 'en' ? '中文' : 'English';
+      button.setAttribute('aria-label', language === 'en' ? '切換成中文' : 'Switch to English');
+      localStorage.setItem('thesis-language', language);
+
+      await renderDiagrams(language);
+    }
+
+    button.addEventListener('click', () => {
+      applyLanguage(current === 'en' ? 'zh' : 'en');
+    });
+
+    applyLanguage(current);
   </script>
 </body>
 </html>
