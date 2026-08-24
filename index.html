@@ -60,7 +60,7 @@
         <span>v0.1</span>
       </div>
       <div class="card diagram-card">
-        <div id="architecture-diagram" class="mermaid-output" aria-live="polite"></div>
+        <div id="architecture-diagram" class="mermaid-output" aria-live="polite" aria-busy="true"></div>
       </div>
     </section>
 
@@ -70,7 +70,7 @@
         <span data-i18n="livingDocument">Living document</span>
       </div>
       <div class="card diagram-card">
-        <div id="mindmap-diagram" class="mermaid-output" aria-live="polite"></div>
+        <div id="mindmap-diagram" class="mermaid-output" aria-live="polite" aria-busy="true"></div>
       </div>
     </section>
 
@@ -340,26 +340,56 @@
     let current = localStorage.getItem('thesis-language') === 'zh' ? 'zh' : 'en';
     let renderVersion = 0;
 
-    async function renderDiagram(container, source, id) {
-      try {
-        const { svg } = await mermaid.render(id, source);
-        container.innerHTML = svg;
-      } catch (error) {
-        console.error('Mermaid render error:', error);
-        container.textContent = current === 'zh' ? '圖表載入失敗，請重新整理頁面。' : 'Diagram failed to load. Please refresh the page.';
-      }
+    async function renderSvg(source, id) {
+      const result = await mermaid.render(id, source);
+      return result.svg;
     }
 
     async function renderDiagrams(language) {
       const version = ++renderVersion;
-      architectureContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
-      mindmapContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
-
       const stamp = `${Date.now()}-${version}`;
-      await Promise.all([
-        renderDiagram(architectureContainer, diagrams[language].architecture, `architecture-${language}-${stamp}`),
-        renderDiagram(mindmapContainer, diagrams[language].mindmap, `mindmap-${language}-${stamp}`)
-      ]);
+
+      architectureContainer.setAttribute('aria-busy', 'true');
+      mindmapContainer.setAttribute('aria-busy', 'true');
+
+      if (!architectureContainer.querySelector('svg')) {
+        architectureContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
+      }
+      if (!mindmapContainer.querySelector('svg')) {
+        mindmapContainer.innerHTML = '<div class="diagram-loading">Rendering…</div>';
+      }
+
+      try {
+        // Mermaid rendering is intentionally serialized. Rendering multiple
+        // diagrams concurrently can interfere with Mermaid's temporary DOM nodes.
+        const architectureSvg = await renderSvg(
+          diagrams[language].architecture,
+          `architecture-${language}-${stamp}`
+        );
+
+        if (version !== renderVersion) return;
+        architectureContainer.innerHTML = architectureSvg;
+        architectureContainer.setAttribute('aria-busy', 'false');
+
+        const mindmapSvg = await renderSvg(
+          diagrams[language].mindmap,
+          `mindmap-${language}-${stamp}`
+        );
+
+        if (version !== renderVersion) return;
+        mindmapContainer.innerHTML = mindmapSvg;
+        mindmapContainer.setAttribute('aria-busy', 'false');
+      } catch (error) {
+        if (version !== renderVersion) return;
+        console.error('Mermaid render error:', error);
+        const message = language === 'zh'
+          ? '圖表載入失敗，請重新整理頁面。'
+          : 'Diagram failed to load. Please refresh the page.';
+        architectureContainer.textContent = message;
+        mindmapContainer.textContent = message;
+        architectureContainer.setAttribute('aria-busy', 'false');
+        mindmapContainer.setAttribute('aria-busy', 'false');
+      }
     }
 
     async function applyLanguage(language) {
@@ -376,14 +406,20 @@
       button.setAttribute('aria-label', language === 'en' ? '切換成中文' : 'Switch to English');
       localStorage.setItem('thesis-language', language);
 
-      await renderDiagrams(language);
+      button.disabled = true;
+      try {
+        await renderDiagrams(language);
+      } finally {
+        button.disabled = false;
+      }
     }
 
-    button.addEventListener('click', () => {
-      applyLanguage(current === 'en' ? 'zh' : 'en');
+    button.addEventListener('click', async () => {
+      if (button.disabled) return;
+      await applyLanguage(current === 'en' ? 'zh' : 'en');
     });
 
-    applyLanguage(current);
+    await applyLanguage(current);
   </script>
 </body>
 </html>
